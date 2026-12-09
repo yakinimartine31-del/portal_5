@@ -1,25 +1,18 @@
 <?php
 return [
     'components' => [
-        'db1' => [
-            'class' => 'yii\db\Connection',
-            'dsn' => 'mysql:host=localhost;dbname=zssforg_mobile',
-            'username' => 'root',
-            'password' => '',
-            'charset' => 'utf8',
-        ],
         'db' => [
             'class' => 'yii\db\Connection',
-            'dsn' => 'mysql:host=localhost;dbname=zssforg_mobile',
-            'username' => 'root',
-            'password' => '',
+            'dsn' => 'mysql:host=mysql;dbname=zssforg_portal',
+            'username' => 'zssforg_portal',
+            'password' => '=-4gKD1-+@v7dWU1',
             'charset' => 'utf8',
         ],
         'db1' => [
             'class' => 'yii\db\Connection',
-            'dsn' => 'mysql:host=localhost;dbname=zssforg_mobile',
-            'username' => 'root',
-            'password' => '',
+            'dsn' => 'mysql:host=mysql;dbname=zssforg_portal',
+            'username' => 'zssforg_portal',
+            'password' => '=-4gKD1-+@v7dWU1',
             'charset' => 'utf8',
         ],
         'mailer' => [

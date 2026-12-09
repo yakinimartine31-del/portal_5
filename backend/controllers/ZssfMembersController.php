@@ -261,18 +261,22 @@ class ZssfMembersController extends Controller
                         User::updateAll(['password' => $OTP], ['id' => $model->uid]);
                         ZssfMembers::updateAll(['password' => $OTP], ['uid' => $model->uid]);
 
-                        $this->file_get_contents_curl($message, $new_number);
+                        $sms_status = $this->file_get_contents_curl($message, $new_number);
 
                         $sms_log = new SmsLogs();
                         $sms_log->date_time = date('Y-m-d H:i:s');
                         $sms_log->recipient_number = $new_number;
                         $sms_log->message = $message;
-                        $sms_log->sms_status = 1;
+                        $sms_log->sms_status = $sms_status ? 1 : 0;
                         $sms_log->msg_category_id = 2;
                         $sms_log->member_number = $zssf;
                         $sms_log->save(false);
 
-                        Yii::$app->session->setFlash('success', Yii::t('yii', 'We have sent OTP to your phone Number'));
+                        if ($sms_status) {
+                            Yii::$app->session->setFlash('success', Yii::t('yii', 'We have sent OTP to your phone Number'));
+                        } else {
+                            Yii::$app->session->setFlash('warning', Yii::t('yii', 'OTP was generated but SMS could not be delivered (SMS gateway unreachable).'));
+                        }
                         return $this->redirect(['view','id'=>$model->id]);
                     }
                     elseif ($phone[0] == '+') {
@@ -524,11 +528,27 @@ class ZssfMembersController extends Controller
     private function file_get_contents_curl($message, $phone_number)
     {
         $url = 'https://gw.selcommobile.com:8443/bin/send.json?USERNAME=zssf&PASSWORD=9LxWuiWNuc&DESTADDR=' . $phone_number . '&MESSAGE=' . $message;
-        $json_response = json_decode(file_get_contents($url));
 
-        //$json_response->results[0]
-        $sms_status = $json_response->results[0]->status;
+        $response = false;
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 15);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+            $response = curl_exec($ch);
+            curl_close($ch);
+        } else {
+            $context = stream_context_create([
+                'http' => ['timeout' => 15, 'ignore_errors' => true],
+                'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
+            ]);
+            $response = @file_get_contents($url, false, $context);
+        }
 
+        $json_response = json_decode($response ?: '');
+        return isset($json_response->results[0]->status) ? $json_response->results[0]->status : null;
     }
 
     /**

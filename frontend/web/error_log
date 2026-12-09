@@ -1,0 +1,824 @@
+[07-Oct-2026 11:44:56 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[07-Oct-2026 11:44:56 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,pt-BR;q=0.8,pt;q=0.7,en-TZ;q=0.6',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=7ad74a5fe69c1ae00d1346261fade3f1; _csrf-frontend=63ead20c2066880392ddbabd1dc326aa66ebad9524fd2594f50d2d80bfba3c09a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22JxNo7ETl0pb-bAGZGovdDCyA-deAuDiO%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Chromium";v="154", "Microsoft Edge";v="154", "Not A(Brand";v="99"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00164651',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00164651',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'asYGhtUw7qs1maP1-X0lrQAAABI',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '102.214.44.6',
+    'REMOTE_PORT' => '54851',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00164651',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'asYGhtUw7qs1maP1-X0lrQAAABI',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1791362694.209433078765869140625,
+    'REQUEST_TIME' => 1791362694,
+]
+[15-Oct-2026 12:18:06 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[15-Oct-2026 12:18:06 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=03504d87a2c081f0e0059233870d12fc; _csrf-frontend=c83e4c84b53d9c55f51dc12f726023e650a5b9837ada323a1beb64a699b111eba%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22HnOhMZdV5IrfGbTSA1HCEv3fIelzMRiu%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Google Chrome";v="155", "Chromium";v="155", "Not(A:Brand";v="24"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00148257',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00148257',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'atCaTZQjYuptsqy_LwWetQAAAAg',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '154.74.173.23',
+    'REMOTE_PORT' => '38509',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00148257',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'atCaTZQjYuptsqy_LwWetQAAAAg',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1792055885.505240917205810546875,
+    'REQUEST_TIME' => 1792055885,
+]
+[21-Oct-2026 08:02:09 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/frontend/controllers/ContributionTrendController.php:507) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[21-Oct-2026 08:02:09 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/frontend/controllers/ContributionTrendController.php on line 507. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\base\ErrorException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\base\ErrorException))
+#4 {main}
+Previous exception:
+yii\base\ErrorException: fputcsv(): the $escape parameter must be provided as its default value will change in /home/zssforg/portals/frontend/controllers/ContributionTrendController.php:510
+Stack trace:
+#0 [internal function]: yii\base\ErrorHandler->handleError(8192, 'fputcsv(): the ...', '/home/zssforg/p...', 510)
+#1 /home/zssforg/portals/frontend/controllers/ContributionTrendController.php(510): fputcsv(Resource id #171, Array)
+#2 /home/zssforg/portals/frontend/controllers/ContributionTrendController.php(282): frontend\controllers\ContributionTrendController->exportCsv(Array, 'ZSSF_Contributi...', 'ASFAT ALI TAHIR', '00143192', '2026-10-21 08:0...', 39, 6587200.0, Array, Object(Closure))
+#3 [internal function]: frontend\controllers\ContributionTrendController->actionExport('csv')
+#4 /home/zssforg/portals/vendor/yiisoft/yii2/base/InlineAction.php(60): call_user_func_array(Array, Array)
+#5 /home/zssforg/portals/vendor/yiisoft/yii2/base/Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#6 /home/zssforg/portals/vendor/yiisoft/yii2/base/Module.php(547): yii\base\Controller->runAction('export', Array)
+#7 /home/zssforg/portals/vendor/yiisoft/yii2/web/Application.php(105): yii\base\Module->runAction('contribution-tr...', Array)
+#8 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#9 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#10 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-backend=1b175333e4768c91fbf0b30c9f087939; _csrf-backend=51947c6bd07c3741bfa4aae493216e9a7b0b0f306a4945b5f61e002c2dfa6091a%3A2%3A%7Bi%3A0%3Bs%3A13%3A%22_csrf-backend%22%3Bi%3A1%3Bs%3A32%3A%22r596hQ6aeyGNB2_u9MsKxNQL9tDHI9RN%22%3B%7D; advanced-frontend=6e0878541e21bbcbd9220c161c2807be; _csrf-frontend=3da3195718f86b241f0995bee30770d61dbd3dd21cf8de1457b0a65c067c7a8ca%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%221FhW2lVPgdMThEf29r7j4guYivCEqxMr%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contribution-trend/index',
+    'HTTP_SEC_CH_UA' => '"Microsoft Edge";v="155", "Chromium";v="155", "Not(A:Brand";v="24"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'type=csv',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'type=csv',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'athHUGnTgSBxJLGv5oTxTgAAABQ',
+    'REDIRECT_URL' => '/contribution-trend/export',
+    'REMOTE_ADDR' => '41.79.186.25',
+    'REMOTE_PORT' => '63419',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contribution-trend/export?type=csv',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'athHUGnTgSBxJLGv5oTxTgAAABQ',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1792558928.6070630550384521484375,
+    'REQUEST_TIME' => 1792558928,
+]
+[21-Oct-2026 11:10:13 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[21-Oct-2026 11:10:13 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en,en-US;q=0.9',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=b87eca99042357c7b298f79b9428be8c; _csrf-frontend=6ab8c519caddf0eba42db9f5859dae58aea6f3a7fbbf73645a82403747e718aaa%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22LW8vjfWlVSx28vMGlDxLEwltSMg8eQFk%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_PRIORITY' => 'u=0, i',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_SEC_GPC' => '1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) Gecko/20100101 Firefox/158.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00064718',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00064718',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'athzY2zQiw6auG75M2XGEQAAADU',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '102.214.44.108',
+    'REMOTE_PORT' => '58513',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00064718',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'athzY2zQiw6auG75M2XGEQAAADU',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1792570212.02797794342041015625,
+    'REQUEST_TIME' => 1792570212,
+]
+[22-Oct-2026 16:18:28 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/frontend/controllers/ContributionTrendController.php:507) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[22-Oct-2026 16:18:28 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/frontend/controllers/ContributionTrendController.php on line 507. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\base\ErrorException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\base\ErrorException))
+#4 {main}
+Previous exception:
+yii\base\ErrorException: fputcsv(): the $escape parameter must be provided as its default value will change in /home/zssforg/portals/frontend/controllers/ContributionTrendController.php:510
+Stack trace:
+#0 [internal function]: yii\base\ErrorHandler->handleError(8192, 'fputcsv(): the ...', '/home/zssforg/p...', 510)
+#1 /home/zssforg/portals/frontend/controllers/ContributionTrendController.php(510): fputcsv(Resource id #171, Array)
+#2 /home/zssforg/portals/frontend/controllers/ContributionTrendController.php(282): frontend\controllers\ContributionTrendController->exportCsv(Array, 'ZSSF_Contributi...', 'OMAR NASSIB RAM...', '00066682', '2026-10-22 16:1...', 189, 60175165.62, Array, Object(Closure))
+#3 [internal function]: frontend\controllers\ContributionTrendController->actionExport('csv')
+#4 /home/zssforg/portals/vendor/yiisoft/yii2/base/InlineAction.php(60): call_user_func_array(Array, Array)
+#5 /home/zssforg/portals/vendor/yiisoft/yii2/base/Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#6 /home/zssforg/portals/vendor/yiisoft/yii2/base/Module.php(547): yii\base\Controller->runAction('export', Array)
+#7 /home/zssforg/portals/vendor/yiisoft/yii2/web/Application.php(105): yii\base\Module->runAction('contribution-tr...', Array)
+#8 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#9 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#10 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,sw;q=0.8',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-backend=ab196097980db356bee7a4cc4a14260c; _csrf-backend=73969c3fb82950958d94d8d8e099ac1a243e0f4ea5e6d968550992e4f887ab02a%3A2%3A%7Bi%3A0%3Bs%3A13%3A%22_csrf-backend%22%3Bi%3A1%3Bs%3A32%3A%22Q028_yHNWPqCkyk7Xy-dGmnoy4TeYb8F%22%3B%7D; advanced-frontend=483038571e220695aa4ed91fba11e09f; _csrf-frontend=8fdc2111331cf9bd236b4a17051a078582878dc6765eaa386d68a2de2451559ca%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22TpYXXI53FAGEhLbf-z5j8eQZQac80R34%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contribution-trend/index',
+    'HTTP_SEC_CH_UA' => '"Google Chrome";v="155", "Chromium";v="155", "Not(A:Brand";v="24"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'type=csv',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'type=csv',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'atoNI32JFma2EvgT7XBtXwAAACE',
+    'REDIRECT_URL' => '/contribution-trend/export',
+    'REMOTE_ADDR' => '41.79.186.25',
+    'REMOTE_PORT' => '63554',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contribution-trend/export?type=csv',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'atoNI32JFma2EvgT7XBtXwAAACE',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1792675107.860663890838623046875,
+    'REQUEST_TIME' => 1792675107,
+]
+[22-Oct-2026 16:18:57 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[22-Oct-2026 16:18:57 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,sw;q=0.8',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-backend=ab196097980db356bee7a4cc4a14260c; _csrf-backend=73969c3fb82950958d94d8d8e099ac1a243e0f4ea5e6d968550992e4f887ab02a%3A2%3A%7Bi%3A0%3Bs%3A13%3A%22_csrf-backend%22%3Bi%3A1%3Bs%3A32%3A%22Q028_yHNWPqCkyk7Xy-dGmnoy4TeYb8F%22%3B%7D; advanced-frontend=483038571e220695aa4ed91fba11e09f; _csrf-frontend=8fdc2111331cf9bd236b4a17051a078582878dc6765eaa386d68a2de2451559ca%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22TpYXXI53FAGEhLbf-z5j8eQZQac80R34%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Google Chrome";v="155", "Chromium";v="155", "Not(A:Brand";v="24"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00066682',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00066682',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'atoNOOPZDNo--iCX2Wp-fwAAACo',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '41.79.186.25',
+    'REMOTE_PORT' => '61460',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00066682',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'atoNOOPZDNo--iCX2Wp-fwAAACo',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1792675129.0369780063629150390625,
+    'REQUEST_TIME' => 1792675129,
+]
+[28-Oct-2026 10:38:56 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[28-Oct-2026 10:38:56 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,pt-BR;q=0.8,pt;q=0.7,en-TZ;q=0.6',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=bc0f751344d31ee4d9afa664cb73dd8f; _csrf-frontend=6a69ad63820fffb8867d8b4faa70c3f78af2be18c3b6c688240615a9f76f6c28a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22MVNs4SHEHANEsxXj_aaUANQDFNPdKnoo%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Not:A-Brand";v="8", "Chromium";v="156", "Microsoft Edge";v="156"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00164651',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00164651',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'auGmjpsdJsyLXmjKyzMdyQAAAB8',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '102.214.44.6',
+    'REMOTE_PORT' => '60511',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00164651',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'auGmjpsdJsyLXmjKyzMdyQAAAB8',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1793173134.7187759876251220703125,
+    'REQUEST_TIME' => 1793173134,
+]
+[02-Nov-2026 15:17:06 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/frontend/controllers/ContributionTrendController.php:507) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[02-Nov-2026 15:17:06 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/frontend/controllers/ContributionTrendController.php on line 507. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\base\ErrorException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\base\ErrorException))
+#4 {main}
+Previous exception:
+yii\base\ErrorException: fputcsv(): the $escape parameter must be provided as its default value will change in /home/zssforg/portals/frontend/controllers/ContributionTrendController.php:510
+Stack trace:
+#0 [internal function]: yii\base\ErrorHandler->handleError(8192, 'fputcsv(): the ...', '/home/zssforg/p...', 510)
+#1 /home/zssforg/portals/frontend/controllers/ContributionTrendController.php(510): fputcsv(Resource id #171, Array)
+#2 /home/zssforg/portals/frontend/controllers/ContributionTrendController.php(282): frontend\controllers\ContributionTrendController->exportCsv(Array, 'ZSSF_Contributi...', 'AISHA ALI ISMAI...', '00015653', '2026-11-02 15:1...', 337, 29777085.0, Array, Object(Closure))
+#3 [internal function]: frontend\controllers\ContributionTrendController->actionExport('csv')
+#4 /home/zssforg/portals/vendor/yiisoft/yii2/base/InlineAction.php(60): call_user_func_array(Array, Array)
+#5 /home/zssforg/portals/vendor/yiisoft/yii2/base/Controller.php(182): yii\base\InlineAction->runWithParams(Array)
+#6 /home/zssforg/portals/vendor/yiisoft/yii2/base/Module.php(547): yii\base\Controller->runAction('export', Array)
+#7 /home/zssforg/portals/vendor/yiisoft/yii2/web/Application.php(105): yii\base\Module->runAction('contribution-tr...', Array)
+#8 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(382): yii\web\Application->handleRequest(Object(yii\web\Request))
+#9 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#10 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,en-TZ;q=0.8,sw-KE;q=0.7,sw;q=0.6,pl-PL;q=0.5,pl;q=0.4',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=22f169e33c7f15112016172d5c8d43ab; _csrf-frontend=f28bc0e7950218e679f49db2eb53be49185d73e447b905ec55cffbbc02a3da8ea%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22xBA6hSQylYqHMFPGV2JRkXWhWdlgR-l9%22%3B%7D',
+    'HTTP_DNT' => '1',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contribution-trend/index',
+    'HTTP_SEC_CH_UA' => '"Not:A-Brand";v="8", "Chromium";v="156", "Microsoft Edge";v="156"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'type=csv',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'type=csv',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'auh_QVr3IQX3vwEI8Pd_3gAAAGA',
+    'REDIRECT_URL' => '/contribution-trend/export',
+    'REMOTE_ADDR' => '41.79.185.246',
+    'REMOTE_PORT' => '61356',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contribution-trend/export?type=csv',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'auh_QVr3IQX3vwEI8Pd_3gAAAGA',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1793621825.6010510921478271484375,
+    'REQUEST_TIME' => 1793621825,
+]
+[02-Nov-2026 15:19:04 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[02-Nov-2026 15:19:04 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,en-TZ;q=0.8,sw-KE;q=0.7,sw;q=0.6,pl-PL;q=0.5,pl;q=0.4',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=22f169e33c7f15112016172d5c8d43ab; _csrf-frontend=f28bc0e7950218e679f49db2eb53be49185d73e447b905ec55cffbbc02a3da8ea%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22xBA6hSQylYqHMFPGV2JRkXWhWdlgR-l9%22%3B%7D',
+    'HTTP_DNT' => '1',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Not:A-Brand";v="8", "Chromium";v="156", "Microsoft Edge";v="156"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00015653',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00015653',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'auh_ts2bd1W-JKCGkC0JYQAAACU',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '41.79.185.246',
+    'REMOTE_PORT' => '57758',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00015653',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'auh_ts2bd1W-JKCGkC0JYQAAACU',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1793621942.858036041259765625,
+    'REQUEST_TIME' => 1793621942,
+]
+[04-Nov-2026 19:45:09 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[04-Nov-2026 19:45:09 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=7c74825c30b808036df79637584bbf2e; _csrf-frontend=c30411b6950a0dc1d6c1247410084d4061e810c1806a2d3db3a5610dd7ab4768a%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22z3MSSftar6O9-BZ17GUPEgAmIVal7h9j%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_PRIORITY' => 'u=0, i',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00153500',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00153500',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'authEE-fNgTr4-Ty4npcRgAAAB0',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '102.214.44.9',
+    'REMOTE_PORT' => '54118',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00153500',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'authEE-fNgTr4-Ty4npcRgAAAB0',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1793810704.7155740261077880859375,
+    'REQUEST_TIME' => 1793810704,
+]
+[23-Nov-2026 07:46:05 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[23-Nov-2026 07:46:05 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-US,en;q=0.9,ms;q=0.8',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=da34f8f0d34c589e015cc2d00e47e355; _csrf-frontend=397ebf3c10700536b93d1a5dfcca9d586f19f2c19968f67ea785f6897e4f179ea%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22dQCK8YWgfh9zAfctC7tYhbaX9CNEaK4S%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Not-A.Brand";v="99", "Google Chrome";v="157", "Chromium";v="157"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00103231',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00103231',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'awPFCqNEW3ISyKE8lYyt0gAAAAU',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '102.223.7.194',
+    'REMOTE_PORT' => '50759',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00103231',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'awPFCqNEW3ISyKE8lYyt0gAAAAU',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1795409162.8646810054779052734375,
+    'REQUEST_TIME' => 1795409162,
+]
+[26-Nov-2026 11:35:01 Africa/Dar_es_Salaam] PHP Warning:  http_response_code(): Cannot set response code - headers already sent (output started at /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php:57) in /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php on line 143
+[26-Nov-2026 11:35:01 Africa/Dar_es_Salaam] An Error occurred while handling another error:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/web/ErrorHandler.php(138): yii\web\Response->send()
+#2 /home/zssforg/portals/vendor/yiisoft/yii2/base/ErrorHandler.php(151): yii\web\ErrorHandler->renderException(Object(yii\web\HeadersAlreadySentException))
+#3 [internal function]: yii\base\ErrorHandler->handleException(Object(yii\web\HeadersAlreadySentException))
+#4 {main}
+Previous exception:
+yii\web\HeadersAlreadySentException: Headers already sent in /home/zssforg/portals/vendor/mpdf/mpdf/src/Buffer.php on line 57. in /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php:368
+Stack trace:
+#0 /home/zssforg/portals/vendor/yiisoft/yii2/web/Response.php(341): yii\web\Response->sendHeaders()
+#1 /home/zssforg/portals/vendor/yiisoft/yii2/base/Application.php(388): yii\web\Response->send()
+#2 /home/zssforg/portals/frontend/web/index.php(22): yii\base\Application->run()
+#3 {main}
+$_SERVER = [
+    'CONTEXT_DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'CONTEXT_PREFIX' => '',
+    'DOCUMENT_ROOT' => '/home/zssforg/portals',
+    'GATEWAY_INTERFACE' => 'CGI/1.1',
+    'HTTPS' => 'on',
+    'HTTP_ACCEPT' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7',
+    'HTTP_ACCEPT_ENCODING' => 'gzip, deflate, br, zstd',
+    'HTTP_ACCEPT_LANGUAGE' => 'en-GB,en-US;q=0.9,en;q=0.8',
+    'HTTP_CONNECTION' => 'keep-alive',
+    'HTTP_COOKIE' => 'advanced-frontend=5eaa601283934d6320163d3a92767698; _csrf-frontend=b4f17575551b5ecc43e7d4804438c216c36fd3148e7fe77fdadeb2feabc5b45da%3A2%3A%7Bi%3A0%3Bs%3A14%3A%22_csrf-frontend%22%3Bi%3A1%3Bs%3A32%3A%22FjKm9JzDUM8is5GsCXDegt_6yp-yk-7t%22%3B%7D',
+    'HTTP_HOST' => 'members.zssf.or.tz',
+    'HTTP_REFERER' => 'https://members.zssf.or.tz/contributions/view',
+    'HTTP_SEC_CH_UA' => '"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158"',
+    'HTTP_SEC_CH_UA_MOBILE' => '?0',
+    'HTTP_SEC_CH_UA_PLATFORM' => '"Windows"',
+    'HTTP_SEC_FETCH_DEST' => 'document',
+    'HTTP_SEC_FETCH_MODE' => 'navigate',
+    'HTTP_SEC_FETCH_SITE' => 'same-origin',
+    'HTTP_SEC_FETCH_USER' => '?1',
+    'HTTP_UPGRADE_INSECURE_REQUESTS' => '1',
+    'HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36',
+    'PATH' => '/bin:/usr/bin',
+    'QUERY_STRING' => 'member_number=00073189',
+    'REDIRECT_HTTPS' => 'on',
+    'REDIRECT_QUERY_STRING' => 'member_number=00073189',
+    'REDIRECT_SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'REDIRECT_STATUS' => '200',
+    'REDIRECT_UNIQUE_ID' => 'awfvNPx-olaxK1Io16Ss9AAAAEQ',
+    'REDIRECT_URL' => '/contributions/export-pdf',
+    'REMOTE_ADDR' => '154.127.10.157',
+    'REMOTE_PORT' => '55582',
+    'REQUEST_METHOD' => 'GET',
+    'REQUEST_SCHEME' => 'https',
+    'REQUEST_URI' => '/contributions/export-pdf?member_number=00073189',
+    'SCRIPT_FILENAME' => '/home/zssforg/portals/frontend/web/index.php',
+    'SCRIPT_NAME' => '/frontend/web/index.php',
+    'SERVER_ADDR' => '102.177.82.166',
+    'SERVER_ADMIN' => 'webmaster@members.zssf.or.tz',
+    'SERVER_NAME' => 'members.zssf.or.tz',
+    'SERVER_PORT' => '443',
+    'SERVER_PROTOCOL' => 'HTTP/1.1',
+    'SERVER_SIGNATURE' => '',
+    'SERVER_SOFTWARE' => 'Apache',
+    'SSL_TLS_SNI' => 'members.zssf.or.tz',
+    'TZ' => 'Africa/Dar_es_Salaam',
+    'UNIQUE_ID' => 'awfvNPx-olaxK1Io16Ss9AAAAEQ',
+    'PHP_SELF' => '/frontend/web/index.php',
+    'REQUEST_TIME_FLOAT' => 1795682100.1856238842010498046875,
+    'REQUEST_TIME' => 1795682100,
+]

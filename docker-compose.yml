@@ -2,33 +2,42 @@ version: '3.2'
 
 services:
 
-  frontend:
-    build: frontend
+  app:
+    image: yiisoftware/yii2-php:8.2-apache
+    working_dir: /app
+    command: php -S 0.0.0.0:80 /app/router.php
     ports:
       - 20080:80
     volumes:
-      # Re-use local composer cache via host-volume
       - ~/.composer-docker/cache:/root/.composer/cache:delegated
-      # Mount source-code for development
       - ./:/app
-
-  backend:
-    build: backend
-    ports:
-      - 21080:80
-    volumes:
-      # Re-use local composer cache via host-volume
-      - ~/.composer-docker/cache:/root/.composer/cache:delegated
-      # Mount source-code for development
-      - ./:/app
+    depends_on:
+      - mysql
 
   mysql:
     image: mysql:5.7
+    ports:
+      - 3307:3306
     environment:
       - MYSQL_ROOT_PASSWORD=verysecret
-      - MYSQL_DATABASE=yii2advanced
-      - MYSQL_USER=yii2advanced
+      - MYSQL_DATABASE=zssforg_portal
+      - MYSQL_USER=zssforg_portal
       - MYSQL_PASSWORD=secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - 8081:80
+    environment:
+      - PMA_HOST=mysql
+      - PMA_PORT=3306
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:
 
   #pgsql:
   #  image: postgres:9.5

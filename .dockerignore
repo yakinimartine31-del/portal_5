@@ -1,0 +1,14 @@
+.git
+.gitignore
+.dockerignore
+*.sql
+*.sql.gz
+*.dump
+*.zip
+*.tar
+*.tar.gz
+vagrant
+tests
+docker-compose.yml
+frontend/Dockerfile
+backend/Dockerfile

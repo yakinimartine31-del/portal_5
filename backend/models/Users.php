@@ -147,22 +147,24 @@ class Users extends \yii\db\ActiveRecord
         return $this->hasOne(Users::className(), ['id' => 'created_by']);
     }
 
-    public static function getRegions()
+    private static function fetchJsonFeed($url)
     {
-        $curl = curl_init();
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'header' => "Accept: application/json\r\n",
+                'timeout' => 10,
+                'follow_location' => 1,
+                'max_redirects' => 10,
+                'ignore_errors' => true,
+            ],
+            'ssl' => [
+                'verify_peer' => true,
+                'verify_peer_name' => true,
+            ],
+        ]);
 
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://mobile.zssf.or.tz/api2/public/index.php/regions/',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'GET',
-        ));
-
-        $response = curl_exec($curl);
+        $response = @file_get_contents($url, false, $context);
 
         if ($response === false) {
             return [];
@@ -179,81 +181,32 @@ class Users extends \yii\db\ActiveRecord
             return [];
         }
 
-        return ArrayHelper::map($response,'RegionID','RegionName');
+        return $response;
+    }
 
-       // return $this->hasOne(AuthAssignment::className(), ['user_id' => 'id']);
+    public static function getRegions()
+    {
+        return ArrayHelper::map(
+            self::fetchJsonFeed('https://mobile.zssf.or.tz/api2/public/index.php/regions/'),
+            'RegionID',
+            'RegionName'
+        );
     }
     public static function getDistricts()
     {
-        $curl = curl_init();
-
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://mobile.zssf.or.tz/api2/public/index.php/districts/',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'GET',
-        ));
-
-        $response = curl_exec($curl);
-
-        if ($response === false) {
-            return [];
-        }
-
-        $response = json_decode($response);
-
-        if ($response === null || $response === false) {
-            return [];
-        }
-
-        // Make sure it's an array before mapping
-        if (!is_array($response)) {
-            return [];
-        }
-
-        return ArrayHelper::map($response,'DistrictID','DistrictName');
-
-       // return $this->hasOne(AuthAssignment::className(), ['user_id' => 'id']);
+        return ArrayHelper::map(
+            self::fetchJsonFeed('https://mobile.zssf.or.tz/api2/public/index.php/districts/'),
+            'DistrictID',
+            'DistrictName'
+        );
     }
     public static function getShehias()
     {
-        $curl = curl_init();
-
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => 'https://mobile.zssf.or.tz/api2/public/index.php/shehias/',
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => 'GET',
-        ));
-
-        $response = curl_exec($curl);
-
-        if ($response === false) {
-            return [];
-        }
-
-        $response = json_decode($response);
-
-        if ($response === null || $response === false) {
-            return [];
-        }
-
-        // Make sure it's an array before mapping
-        if (!is_array($response)) {
-            return [];
-        }
-
-        return ArrayHelper::map($response,'ShehiaID','ShehiaName');
-
-       // return $this->hasOne(AuthAssignment::className(), ['user_id' => 'id']);
+        return ArrayHelper::map(
+            self::fetchJsonFeed('https://mobile.zssf.or.tz/api2/public/index.php/shehias/'),
+            'ShehiaID',
+            'ShehiaName'
+        );
     }
 
     public static function TotalActiveAccounts()

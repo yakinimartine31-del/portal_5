@@ -1,0 +1,5 @@
+
+# Large DB dumps (not for git)
+*.sql
+!vendor/**/*.sql
+!vendorback/**/*.sql

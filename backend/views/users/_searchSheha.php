@@ -13,7 +13,7 @@ use yii\widgets\ActiveForm;
 <div class="report-search">
 
     <?php $form = ActiveForm::begin([
-        'action' => ['search'],
+        'action' => ['index-agent'],
         'method' => 'get',
     ]); ?>
 

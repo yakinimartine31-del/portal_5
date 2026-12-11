@@ -125,196 +125,66 @@ class Complaints extends \yii\db\ActiveRecord
 
     public static function PendingComplaints()
     {
+        $pendingCondition = ['AND',
+            ['OR',
+                ['IN', 'status_type', ['1', 1, 'Pending', null, '']],
+                ['status_type' => '']
+            ],
+            ['response_by' => null]
+        ];
+
         if (Yii::$app->user->can('manageAllComplaints')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-               // ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition);
         } elseif (Yii::$app->user->can('manageBenefit')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                //->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => 2])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => 2]);
         } elseif (Yii::$app->user->can('manageContribution')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-               // ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => 3])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => 3]);
         } elseif (Yii::$app->user->can('manageInvestment')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-               // ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => 6])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => 6]);
         } elseif (Yii::$app->user->can('manageMobileApp')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-               // ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => 4])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => 4]);
         } elseif (Yii::$app->user->can('manageRegistration')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-               // ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => 1])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => 1]);
         } elseif (Yii::$app->user->can('manageSuggestion')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-               // ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => 5])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => 5]);
         } else {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-              //  ->where(['status_type' => 'Pending'])
-                ->where(['status_type' => '1'])
-                ->andWhere(['category' => NULL])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => NULL]);
         }
 
+        $model = $query->count();
+        return $model > 0 ? $model : 0;
     }
 
     public static function SortedComplaints()
     {
+        $sortedCondition = ['AND',
+            ['OR',
+                ['IN', 'status_type', ['0', 0, 'Sorted']],
+                ['NOT', ['response_by' => null]]
+            ],
+            ['NOT', ['response_by' => null]]
+        ];
+
         if (Yii::$app->user->can('manageAllComplaints')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition);
         } elseif (Yii::$app->user->can('manageBenefit')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => 2])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 2]);
         } elseif (Yii::$app->user->can('manageContribution')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => 3])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 3]);
         } elseif (Yii::$app->user->can('manageInvestment')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => 6])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 6]);
         } elseif (Yii::$app->user->can('manageMobileApp')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => 4])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 4]);
         } elseif (Yii::$app->user->can('manageRegistration')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => 1])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 1]);
         } elseif (Yii::$app->user->can('manageSuggestion')) {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => 5])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 5]);
         } else {
-            $today = date('Y-m-d');
-            $model = Complaints::find()
-                ->where(['status_type' => 'Sorted'])
-                ->andWhere(['category' => NULL])
-                ->count();
-            if ($model > 0) {
-                return $model;
-            } else {
-                return 0;
-            }
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => NULL]);
         }
 
+        $model = $query->count();
+        return $model > 0 ? $model : 0;
     }
 
 

@@ -50,30 +50,23 @@ class ComplaintsSearch extends Complaints
             return;
         }
 
-        $sortedCutoff = '2026-03-31 23:59:59';
-        $pendingStart = '2026-04-01 00:00:00';
-        
-        if ($this->status_type == '1') {
-            // PENDING: status_type = '1' AND no response data
+        if ($this->status_type == '1' || $this->status_type === 'Pending') {
             $query->andWhere(['AND',
-                ['status_type' => '1'],
-                ['>=', 'date_time', $pendingStart],
-                ['respond_date' => null],
-                ['response_message' => null],
+                ['OR',
+                    ['IN', 'status_type', ['1', 1, 'Pending', null, '']],
+                    ['status_type' => '']
+                ],
                 ['response_by' => null]
             ]);
         } elseif ($this->status_type == '0' || $this->status_type === 'Sorted') {
-            // SORTED: status_type in ['0', 'Sorted'] AND has actual response data with non-empty message
             $query->andWhere(['AND',
-                ['IN', 'status_type', ['0', 'Sorted']],
-                ['<=', 'respond_date', $sortedCutoff],
-                ['NOT', ['response_by' => null]],
-                ['NOT', ['response_message' => null]],
-                ['!=', 'response_message', ''],
-                ['!=', 'response_message', ' ']
+                ['OR',
+                    ['IN', 'status_type', ['0', 'Sorted']],
+                    ['NOT', ['response_by' => null]]
+                ],
+                ['NOT', ['response_by' => null]]
             ]);
         } else {
-            // For other values, use regular filter
             $query->andFilterWhere(['like', 'status_type', $this->status_type]);
         }
     }
@@ -92,7 +85,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -136,7 +129,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -181,7 +174,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -226,7 +219,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -271,7 +264,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -316,7 +309,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -361,7 +354,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -406,7 +399,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
 
@@ -457,7 +450,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -490,7 +483,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -523,7 +516,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -556,7 +549,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -588,7 +581,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -620,7 +613,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -652,7 +645,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -685,7 +678,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -718,19 +711,20 @@ class ComplaintsSearch extends Complaints
     
     public function searchSorted($params)
     {
+        $sortedCondition = ['AND',
+            ['OR',
+                ['IN', 'status_type', ['0', 0, 'Sorted']],
+                ['NOT', ['response_by' => null]]
+            ],
+            ['NOT', ['response_by' => null]]
+        ];
+
         if (\Yii::$app->user->can('manageAllComplaints')){
-            // ✅ FIXED: Only show complaints that are ACTUALLY Sorted
-            // Condition 1: status_type MUST be 'Sorted' values
-            // Condition 2: AND response_by MUST NOT be null
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -756,17 +750,11 @@ class ComplaintsSearch extends Complaints
             return $dataProvider;
         }
         elseif (\Yii::$app->user->can('manageBenefit')){
-            // ✅ FIXED: Same logic for benefit category
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['category' => 2],
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 2]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -792,18 +780,12 @@ class ComplaintsSearch extends Complaints
             return $dataProvider;
 
         }  
-        // ✅ FIXED: Apply same fix to ALL other categories
         elseif (\Yii::$app->user->can('manageContribution')){
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['category' => 3],
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 3]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -830,16 +812,11 @@ class ComplaintsSearch extends Complaints
 
         }  
         elseif (\Yii::$app->user->can('manageInvestment')){
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['category' => 6],
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 6]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -865,16 +842,11 @@ class ComplaintsSearch extends Complaints
             return $dataProvider;
         }  
         elseif (\Yii::$app->user->can('manageMobileApp')){
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['category' => 4],
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 4]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -900,16 +872,11 @@ class ComplaintsSearch extends Complaints
             return $dataProvider;
         }  
         elseif (\Yii::$app->user->can('manageRegistration')){
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['category' => 1],
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 1]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -935,16 +902,11 @@ class ComplaintsSearch extends Complaints
             return $dataProvider;
         }  
         elseif (\Yii::$app->user->can('manageSuggestion')){
-            $query = Complaints::find()
-                ->where(['AND',
-                    ['category' => 5],
-                    ['IN', 'status_type', ['0', 0, 'Sorted']],
-                    ['NOT', ['response_by' => null]]
-                ]);
+            $query = Complaints::find()->where($sortedCondition)->andWhere(['category' => 5]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -979,7 +941,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1023,7 +985,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1061,7 +1023,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1100,7 +1062,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1139,7 +1101,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1177,7 +1139,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1215,7 +1177,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1253,7 +1215,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);
@@ -1291,7 +1253,7 @@ class ComplaintsSearch extends Complaints
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
-                'pagination' => ['pageSize' => 250],
+                'pagination' => ['pageSize' => 80],
                 'sort' => ['defaultOrder' => ['id' => SORT_DESC]]
             ]);
             $this->load($params);

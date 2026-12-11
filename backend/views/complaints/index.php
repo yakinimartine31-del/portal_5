@@ -141,10 +141,10 @@ $formatStatus = function ($model) use ($pendingStatusValues, $sortedStatusValues
             'attribute' => 'message',
             'format' => 'ntext',
             'contentOptions' => [
-                'style' => 'width:280px; max-width:280px; white-space:normal; overflow-wrap:anywhere;',
+                'style' => 'min-width:480px; width:480px; white-space:normal; overflow-wrap:anywhere; word-break:break-word;',
             ],
             'headerOptions' => [
-                'style' => 'width:280px; max-width:280px;',
+                'style' => 'min-width:480px; width:480px;',
             ],
         ],
         [

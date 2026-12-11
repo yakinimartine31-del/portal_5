@@ -407,6 +407,7 @@ class UsersController extends Controller
                 }
 
             } else {
+                $model->addError('username', 'This username is already taken. Please use another username.');
                 Yii::$app->session->setFlash('', [
                     'type' => 'danger',
                     'duration' => 3000,
@@ -416,7 +417,6 @@ class UsersController extends Controller
                     'positonX' => 'right'
                 ]);
                 Yii::$app->session->setFlash('danger', Yii::t('yii', 'User name already Exist'));
-                return $this->redirect(['new']);
             }
         }
 

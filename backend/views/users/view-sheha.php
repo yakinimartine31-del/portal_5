@@ -93,19 +93,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 'value' => function ($model) {
                     $member=ZssfMembers::findOne(['uid'=>$model->id]);
                     $regionID = $member->region;
-                    $curl = curl_init();
-                    curl_setopt_array($curl, array(
-                        CURLOPT_URL => "https://mobile.zssf.or.tz/api2/public/index.php/regions/$regionID",
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_ENCODING => '',
-                        CURLOPT_MAXREDIRS => 10,
-                        CURLOPT_TIMEOUT => 0,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                        CURLOPT_CUSTOMREQUEST => 'GET',
-                    ));
-
-                    $response = curl_exec($curl);
+                    $response = @file_get_contents("https://mobile.zssf.or.tz/api2/public/index.php/regions/$regionID");
                     $region = json_decode($response, true);
 
                     if ($region && is_array($region) && isset($region[0]['RegionName'])) {
@@ -122,20 +110,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     $member=ZssfMembers::findOne(['uid'=>$model->id]);
 
                     $district = $member->district;
-                    $curl = curl_init();
-
-                    curl_setopt_array($curl, array(
-                        CURLOPT_URL => "https://mobile.zssf.or.tz/api2/public/index.php/districts/$district",
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_ENCODING => '',
-                        CURLOPT_MAXREDIRS => 10,
-                        CURLOPT_TIMEOUT => 0,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                        CURLOPT_CUSTOMREQUEST => 'GET',
-                    ));
-
-                    $response = curl_exec($curl);
+                    $response = @file_get_contents("https://mobile.zssf.or.tz/api2/public/index.php/districts/$district");
 
                     $districts = json_decode($response, true);
                     if ($districts && is_array($districts) && isset($districts[0]['DistrictName'])) {
@@ -152,19 +127,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     $member=ZssfMembers::findOne(['uid'=>$model->id]);
                     $shehiaID = $member->shehia;
 
-                    $curl = curl_init();
-                    curl_setopt_array($curl, array(
-                        CURLOPT_URL => "https://mobile.zssf.or.tz/api2/public/index.php/shehias/$shehiaID",
-                        CURLOPT_RETURNTRANSFER => true,
-                        CURLOPT_ENCODING => '',
-                        CURLOPT_MAXREDIRS => 10,
-                        CURLOPT_TIMEOUT => 0,
-                        CURLOPT_FOLLOWLOCATION => true,
-                        CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                        CURLOPT_CUSTOMREQUEST => 'GET',
-                    ));
-
-                    $response = curl_exec($curl);
+                    $response = @file_get_contents("https://mobile.zssf.or.tz/api2/public/index.php/shehias/$shehiaID");
                     $shehia = json_decode($response, true);
 
                     if ($shehia && is_array($shehia) && isset($shehia[0]['ShehiaName'])) {

@@ -92,7 +92,7 @@ use kartik\form\ActiveForm;
             <div class="form-group">
                 <?php Html::submitButton($model->isNewRecord ? Yii::t('yii', 'Submit') : Yii::t('app', 'Update'), ['class' => $model->isNewRecord ? 'btn btn-success' : 'btn btn-info']) ?>
                 <?= Html::submitButton(Yii::t('yii', 'Submit'), ['class' => 'btn btn-success']) ?>
-                <?= Html::a(Yii::t('yii', 'Back'), ['index'], ['class' => 'btn btn-danger']) ?>
+                <?= Html::a(Yii::t('yii', 'Back'), ['index-agent'], ['class' => 'btn btn-danger']) ?>
             </div>
 
         </div>

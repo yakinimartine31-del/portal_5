@@ -8,7 +8,7 @@ use yii\helpers\Html;
 $this->title =Yii::t('yii', 'Update Verification Agent'). Yii::t('yii',': {name}', [
     'name' => $model->name,
 ]);
-$this->params['breadcrumbs'][] = ['label' => Yii::t('yii', 'Verification Agent'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('yii', 'Verification Agent'), 'url' => ['index-agent']];
 $this->params['breadcrumbs'][] = ['label' => $model->name, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = Yii::t('yii', 'Update');
 ?>

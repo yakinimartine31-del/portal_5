@@ -63,6 +63,9 @@ use yii\widgets\ActiveForm;
         <div class="col-md-3">
             <?= $form->field($model, 'zssf_number')->textInput(['placeholder'=>'Member Number'])->label(false) ?>
         </div>
+        <div class="col-md-3">
+            <?= $form->field($model, 'full_name')->textInput(['placeholder'=>'Full Name'])->label(false) ?>
+        </div>
     </div>
 
     <!-- Row ya Email / Phone Number / Complaint From -->

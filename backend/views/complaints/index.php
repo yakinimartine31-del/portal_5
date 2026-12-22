@@ -106,8 +106,9 @@ $formatStatus = function ($model) use ($pendingStatusValues, $sortedStatusValues
         ],
 
         [
+            'attribute' => 'full_name',
             'value' => 'member0.full_names',
-            'label' => 'Full Names'
+            'label' => 'Full Names',
         ],
         [
             'attribute' => 'zssf_number',
@@ -161,31 +162,33 @@ $formatStatus = function ($model) use ($pendingStatusValues, $sortedStatusValues
             }
         ],
         'respond_date',
-        [
-            'attribute' => 'status_type',
-            'label' => 'Status',
-            'value' => function ($model) use ($formatStatus) {
-                return $formatStatus($model);
-            },
-            'filter' => false, // Disable GridView built-in filter, use only search form
-        ],
+    ];
 
-        [
-            'class' => 'yii\grid\ActionColumn',
-            'header' => 'Actions',
-            'template' => '{view}',
-            'buttons' => [
-                'view' => function ($url, $model) {
-                    $url = ['view', 'id' => $model->id];
-                    return Html::a('<span class="fa fa-eye"></span>', $url, [
-                        'title' => 'View',
-                        'data-toggle' => 'tooltip', 'data-original-title' => 'Save',
-                        'class' => 'btn btn-primary',
-                    ]);
-                },
-            ]
+    // Move Actions and Status to the front so they're visible without horizontal scrolling
+    $actionColumn = [
+        'class' => 'yii\grid\ActionColumn',
+        'header' => 'Actions',
+        'template' => '{view}',
+        'buttons' => [
+            'view' => function ($url, $model) {
+                $url = ['view', 'id' => $model->id];
+                return Html::a('<span class="fa fa-eye"></span>', $url, [
+                    'title' => 'View',
+                    'data-toggle' => 'tooltip', 'data-original-title' => 'Save',
+                    'class' => 'btn btn-primary',
+                ]);
+            },
         ],
     ];
+    $statusColumn = [
+        'attribute' => 'status_type',
+        'label' => 'Status',
+        'value' => function ($model) use ($formatStatus) {
+            return $formatStatus($model);
+        },
+        'filter' => false, // Disable GridView built-in filter, use only search form
+    ];
+    array_splice($gridColumns, 1, 0, [$actionColumn, $statusColumn]);
 
     echo \kartik\grid\GridView::widget([
         'dataProvider' => $dataProvider,
@@ -202,7 +205,7 @@ $formatStatus = function ($model) use ($pendingStatusValues, $sortedStatusValues
         },
         'columns' => $gridColumns,
         'id' => 'grid',
-        'containerOptions' => ['style' => 'overflow: auto'],
+        'containerOptions' => ['style' => 'overflow-x:auto; width:100%;'],
         'beforeHeader' => [
             [
                 'options' => ['class' => 'skip-export']
@@ -214,6 +217,7 @@ $formatStatus = function ($model) use ($pendingStatusValues, $sortedStatusValues
         'striped' => true,
         'condensed' => true,
         'responsive' => true,
+        'responsiveWrap' => false,
         'hover' => true,
         'floatHeader' => false,
         'floatHeaderOptions' => ['scrollingTop' => true],

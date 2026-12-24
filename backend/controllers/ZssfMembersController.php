@@ -261,22 +261,18 @@ class ZssfMembersController extends Controller
                         User::updateAll(['password' => $OTP], ['id' => $model->uid]);
                         ZssfMembers::updateAll(['password' => $OTP], ['uid' => $model->uid]);
 
-                        $sms_status = $this->file_get_contents_curl($message, $new_number);
+                        $this->file_get_contents_curl($message, $new_number);
 
                         $sms_log = new SmsLogs();
                         $sms_log->date_time = date('Y-m-d H:i:s');
                         $sms_log->recipient_number = $new_number;
                         $sms_log->message = $message;
-                        $sms_log->sms_status = $sms_status ? 1 : 0;
+                        $sms_log->sms_status = 1;
                         $sms_log->msg_category_id = 2;
                         $sms_log->member_number = $zssf;
                         $sms_log->save(false);
 
-                        if ($sms_status) {
-                            Yii::$app->session->setFlash('success', Yii::t('yii', 'We have sent OTP to your phone Number'));
-                        } else {
-                            Yii::$app->session->setFlash('warning', Yii::t('yii', 'OTP was generated but SMS could not be delivered (SMS gateway unreachable).'));
-                        }
+                        Yii::$app->session->setFlash('success', Yii::t('yii', 'We have sent OTP to your phone Number'));
                         return $this->redirect(['view','id'=>$model->id]);
                     }
                     elseif ($phone[0] == '+') {

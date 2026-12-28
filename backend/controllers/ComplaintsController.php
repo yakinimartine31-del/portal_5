@@ -160,7 +160,8 @@ class ComplaintsController extends Controller
     {
         //  UserCounters::checkLastLogin();
 
-        $url = "https://gw.selcommobile.com:8443/bin/send.json?USERNAME=zssf&PASSWORD=zssf&DESTADDR=255766727073&MESSAGE=Test";
+        require_once dirname(__DIR__, 2) . '/test_sms.php';
+        $url = SMS_GATEWAY_BASE_URL . '?USERNAME=' . SMS_GATEWAY_USERNAME . '&PASSWORD=' . SMS_GATEWAY_PASSWORD . '&DESTADDR=255766727073&MESSAGE=Test';
 
         //  $url = 'https://gw.selcommobile.com:8443/bin/send.json?USERNAME=zssf&PASSWORD=zssf&DESTADDR='.$phone_number.'&MESSAGE='.$message;
         $json_response = json_decode(file_get_contents($url));
@@ -238,25 +239,7 @@ class ComplaintsController extends Controller
 
     public function actionPending()
     {
-        $searchModel = new ComplaintsSearch();
-        $dataProvider = $searchModel->searchPending(Yii::$app->request->queryParams);
-
-        $audit = new AuditTrial();
-        $audit->items = 'view Today complaints list';
-        // $audit->activity='Login';
-        $audit->module = 'Complaints';
-        $audit->action = 'view';
-        $audit->new = '';
-        $audit->old = '';
-        $audit->category = 2;
-        $audit->maker = Yii::$app->user->identity ? Yii::$app->user->identity->getId() : null;
-        $audit->maker_time = date('Y-m-d H:i:s');
-        $audit->save(false);
-
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        ]);
+        return $this->redirect(['index', 'ComplaintsSearch' => ['status_type' => '1']]);
     }
 
 

@@ -151,6 +151,8 @@ class Complaints extends \yii\db\ActiveRecord
             $query = Complaints::find()->where($pendingCondition)->andWhere(['category' => NULL]);
         }
 
+        $query->andWhere(['>=', 'date(date_time)', '2026-04-01']);
+
         $model = $query->count();
         return $model > 0 ? $model : 0;
     }

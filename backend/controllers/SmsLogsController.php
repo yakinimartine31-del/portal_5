@@ -3,7 +3,6 @@
 namespace backend\controllers;
 
 use backend\models\AuditTrial;
-use backend\models\AlertsSchedule;
 use Yii;
 use backend\models\SmsLogs;
 use backend\models\SmsLogsSearch;
@@ -66,11 +65,6 @@ class SmsLogsController extends Controller
             return $this->render('index', [
                 'searchModel' => $searchModel,
                 'dataProvider' => $dataProvider,
-                'scheduledBulkSms' => AlertsSchedule::find()
-                    ->where(['msg_category_id' => 3])
-                    ->orderBy(['id' => SORT_DESC])
-                    ->limit(5)
-                    ->all(),
             ]);
         }
         else{

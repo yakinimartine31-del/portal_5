@@ -3,3 +3,4 @@
 *.sql
 !vendor/**/*.sql
 !vendorback/**/*.sql
+runtime/bulk-verification-sms-cron.log

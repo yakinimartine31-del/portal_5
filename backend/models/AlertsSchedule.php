@@ -22,6 +22,9 @@ use yii\helpers\ArrayHelper;
  */
 class AlertsSchedule extends \yii\db\ActiveRecord
 {
+    const BULK_VERIFICATION_API_URL =
+        'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification/';
+
     /**
      * {@inheritdoc}
      */
@@ -70,70 +73,19 @@ class AlertsSchedule extends \yii\db\ActiveRecord
 
     public static function processDue($limit = 50, $retry = false)
     {
-        if ($retry) {
-            Yii::$app->db->createCommand()
-                ->update(self::tableName(), ['status' => 'Pending'], ['status' => 'Failed'])
-                ->execute();
-        }
-
-        $now = date('Y-m-d H:i:s');
-        $items = self::find()
-            ->where(['status' => 'Pending'])
-            ->andWhere(['not', ['schedule_date' => null]])
-            ->andWhere(['<=', 'schedule_date', $now])
-            ->orderBy(['id' => SORT_ASC])
-            ->limit((int)$limit)
-            ->all();
-
-        $processed = 0;
-        foreach ($items as $item) {
-            $locked = Yii::$app->db->createCommand()
-                ->update(
-                    self::tableName(),
-                    ['status' => 'Processing', 'updated_at' => $now],
-                    ['id' => $item->id, 'status' => 'Pending']
-                )
-                ->execute();
-            if (!$locked) {
-                continue;
-            }
-
-            try {
-                $ok = self::sendDueItem($item);
-                $status = $ok ? 'Done' : 'Failed';
-            } catch (\Throwable $e) {
-                $status = 'Failed';
-                Yii::error($e->getMessage(), __METHOD__);
-            }
-
-            Yii::$app->db->createCommand()
-                ->update(
-                    self::tableName(),
-                    ['status' => $status, 'updated_at' => date('Y-m-d H:i:s')],
-                    ['id' => $item->id]
-                )
-                ->execute();
-            $processed++;
-        }
-
-        return $processed;
+        Yii::warning('Local cron processing was called; bulk SMS scheduling is API-managed.', __METHOD__);
+        return 0;
     }
 
-    protected static function sendDueItem(self $item)
+    public static function submitBulkVerification($scheduleDate)
     {
-        if ((int)$item->msg_category_id !== 3) {
-            self::logScheduleError($item, 'No processor for category ' . $item->msg_category_id);
-            return false;
-        }
-
-        $url = 'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification/';
-        $body = json_encode(['send_date' => $item->schedule_date]);
-
+        $body = json_encode(['send_date' => $scheduleDate]);
+        $error = null;
         $result = null;
         $errors = [];
 
         if (function_exists('curl_init')) {
-            $result = self::postWithCurl($url, $body, $error);
+            $result = self::postWithCurl(self::BULK_VERIFICATION_API_URL, $body, $error);
             if ($result === null) {
                 $errors[] = 'curl: ' . $error;
             }
@@ -142,7 +94,7 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         }
 
         if ($result === null && ini_get('allow_url_fopen')) {
-            $result = self::postWithFopen($url, $body, $error);
+            $result = self::postWithFopen(self::BULK_VERIFICATION_API_URL, $body, $error);
             if ($result === null) {
                 $errors[] = 'fopen: ' . $error;
             }
@@ -151,24 +103,26 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         }
 
         if ($result === null && function_exists('stream_socket_client')) {
-            $result = self::postWithSocket($url, $body, $error);
+            $result = self::postWithSocket(self::BULK_VERIFICATION_API_URL, $body, $error);
             if ($result === null) {
                 $errors[] = 'socket: ' . $error;
             }
         }
 
         if ($result === null) {
-            self::logScheduleError($item, implode(' | ', $errors));
-            return false;
+            return ['accepted' => false, 'error' => implode(' | ', $errors)];
         }
 
         $decoded = json_decode(trim($result), true);
         if (is_array($decoded) && isset($decoded['status']) && (string)$decoded['status'] === '200') {
-            return true;
+            return ['accepted' => true, 'error' => null, 'response' => $decoded];
         }
 
-        self::logScheduleError($item, 'Unexpected response: ' . trim($result));
-        return false;
+        $decodedError = is_array($decoded) ? json_encode($decoded) : trim($result);
+        return [
+            'accepted' => false,
+            'error' => $decodedError !== '' ? $decodedError : 'Unexpected API response',
+        ];
     }
 
     protected static function postWithCurl($url, $body, &$error)

@@ -2,16 +2,17 @@
 
 namespace console\controllers;
 
-use backend\models\BulkVerificationSender;
 use yii\console\Controller;
 use yii\console\ExitCode;
 
 class BulkVerificationSmsController extends Controller
 {
-    public function actionProcess($limit = 10, $dryRun = 1)
+    public function actionProcess()
     {
-        $result = BulkVerificationSender::processDue($limit, (bool)$dryRun);
-        $this->stdout(json_encode($result) . PHP_EOL);
+        $this->stderr(
+            "Local bulk SMS processing is disabled. "
+            . "The bulk SMS API receives and manages the schedule.\n"
+        );
         return ExitCode::OK;
     }
 }

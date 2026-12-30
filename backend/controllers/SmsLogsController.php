@@ -99,36 +99,7 @@ class SmsLogsController extends Controller
      */
     public function actionBulkVerification()
     {
-        $model = new SmsLogs();
-
-        if ($model->load(Yii::$app->request->post()) ) {
-
-            $send_date=$model->date_time;
-            print_r($send_date);die;
-
-            $url = 'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification';
-            $data_json = json_encode(["send_date" => "$send_date"]);
-
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $url);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
-            curl_setopt($ch, CURLOPT_POST, 1);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, $data_json);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            $response = curl_exec($ch);
-            curl_close($ch);
-
-            $model->save();
-
-        }
-
-        return $this->render('create-bulk-verification', [
-            'model' => $model,
-        ]);
-
-
-
-
+        return $this->redirect(['/alerts-schedule/bulk-verification']);
     }
 
     /**

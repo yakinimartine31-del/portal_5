@@ -61,10 +61,28 @@ class AlertsScheduleController extends Controller
         $model = new AlertsSchedule();
 
         if ($model->load(Yii::$app->request->post())) {
+            $scheduleTime = strtotime((string)$model->schedule_date);
+            if ($scheduleTime === false || $scheduleTime <= time()) {
+                Yii::$app->session->setFlash('danger', Yii::t('yii', 'Schedule time must be in the future.'));
+                return $this->render('create-bulk-verification', ['model' => $model]);
+            }
+
             $model->created_at = date('Y-m-d H:i:s');
             $model->uid = Yii::$app->user->identity->id;
             $model->msg_category_id = 3;
-            $model->status = 'Pending';
+            $model->schedule_date = date('Y-m-d H:i:s', $scheduleTime);
+            $model->status = 'Scheduled';
+
+            $submission = AlertsSchedule::submitBulkVerification($model->schedule_date);
+            if (!$submission['accepted']) {
+                Yii::$app->session->setFlash(
+                    'danger',
+                    Yii::t('yii', 'Bulk SMS API rejected the request: {error}', [
+                        'error' => $submission['error'],
+                    ])
+                );
+                return $this->render('create-bulk-verification', ['model' => $model]);
+            }
 
             if ($model->save()) {
                 Yii::$app->session->setFlash('success', Yii::t('yii', 'Alert scheduled successfully.'));

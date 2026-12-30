@@ -85,22 +85,33 @@ class BulkVerificationSender
             ];
         }
 
-        $recipients = $db->createCommand()
+        $sentMembers = [];
+        foreach ($db->createCommand(
+            'SELECT member_number FROM alerts_schedule_sms_items WHERE schedule_id = :sid',
+            [':sid' => $schedule['id']]
+        )->queryColumn() as $memberNumber) {
+            $sentMembers[(string)$memberNumber] = true;
+        }
+
+        $pending = [];
+        $rows = $db->createCommand()
             ->setSql(
                 'SELECT v.id, v.pension_number, v.full_names, v.verification_code, v.pensioner_phone_no '
                 . 'FROM sys_pensioners_verifications_logs v '
                 . 'WHERE v.batch_code = :batch '
                 . 'AND v.pensioner_phone_no IS NOT NULL AND v.pensioner_phone_no != "" '
-                . 'AND NOT EXISTS ('
-                . '  SELECT 1 FROM alerts_schedule_sms_items i '
-                . '  WHERE i.schedule_id = :sid AND i.member_number = v.pension_number'
-                . ') '
-                . 'ORDER BY v.id ASC LIMIT :lim'
+                . 'ORDER BY v.id ASC'
             )
             ->bindValue(':batch', $batchCode)
-            ->bindValue(':sid', $schedule['id'])
-            ->bindValue(':lim', $limit)
-            ->queryAll();
+            ->query();
+        foreach ($rows as $row) {
+            if (!isset($sentMembers[(string)$row['pension_number']])) {
+                $pending[] = $row;
+            }
+        }
+
+        $remaining = count($pending);
+        $recipients = array_slice($pending, 0, $limit);
 
         $sent = 0;
         $skipped = 0;
@@ -156,19 +167,9 @@ class BulkVerificationSender
             $sent++;
         }
 
-        $remaining = (int)$db->createCommand()
-            ->setSql(
-                'SELECT COUNT(*) FROM sys_pensioners_verifications_logs v '
-                . 'WHERE v.batch_code = :batch '
-                . 'AND v.pensioner_phone_no IS NOT NULL AND v.pensioner_phone_no != "" '
-                . 'AND NOT EXISTS ('
-                . '  SELECT 1 FROM alerts_schedule_sms_items i '
-                . '  WHERE i.schedule_id = :sid AND i.member_number = v.pension_number'
-                . ')'
-            )
-            ->bindValue(':batch', $batchCode)
-            ->bindValue(':sid', $schedule['id'])
-            ->queryScalar();
+        if (!$dryRun) {
+            $remaining = max(0, $remaining - $sent);
+        }
 
         if (!$dryRun && $remaining === 0) {
             $db->createCommand()->update(

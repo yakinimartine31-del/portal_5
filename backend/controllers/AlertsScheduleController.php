@@ -47,6 +47,8 @@ class AlertsScheduleController extends Controller
      */
     public function actionIndex()
     {
+        AlertsSchedule::processDue(50);
+
         $searchModel = new AlertsScheduleSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 

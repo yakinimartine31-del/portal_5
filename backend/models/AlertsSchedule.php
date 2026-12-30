@@ -68,4 +68,87 @@ class AlertsSchedule extends \yii\db\ActiveRecord
 
         return ArrayHelper::map(SubscriptionTypes::find()->all(),'type_name','type_name');
     }
+
+    public static function processDue($limit = 50, $retry = false)
+    {
+        if ($retry) {
+            Yii::$app->db->createCommand()
+                ->update(self::tableName(), ['status' => 'Pending'], ['status' => 'Failed'])
+                ->execute();
+        }
+
+        $now = date('Y-m-d H:i:s');
+        $items = self::find()
+            ->where(['status' => 'Pending'])
+            ->andWhere(['not', ['schedule_date' => null]])
+            ->andWhere(['<=', 'schedule_date', $now])
+            ->orderBy(['id' => SORT_ASC])
+            ->limit((int)$limit)
+            ->all();
+
+        $processed = 0;
+        foreach ($items as $item) {
+            $locked = Yii::$app->db->createCommand()
+                ->update(
+                    self::tableName(),
+                    ['status' => 'Processing', 'updated_at' => $now],
+                    ['id' => $item->id, 'status' => 'Pending']
+                )
+                ->execute();
+            if (!$locked) {
+                continue;
+            }
+
+            try {
+                $ok = self::sendDueItem($item);
+                $status = $ok ? 'Done' : 'Failed';
+            } catch (\Exception $e) {
+                $status = 'Failed';
+                Yii::error($e->getMessage(), __METHOD__);
+            }
+
+            Yii::$app->db->createCommand()
+                ->update(
+                    self::tableName(),
+                    ['status' => $status, 'updated_at' => date('Y-m-d H:i:s')],
+                    ['id' => $item->id]
+                )
+                ->execute();
+            $processed++;
+        }
+
+        return $processed;
+    }
+
+    protected static function sendDueItem(self $item)
+    {
+        if ((int)$item->msg_category_id !== 3) {
+            Yii::error('No processor for AlertsSchedule #' . $item->id . ' category ' . $item->msg_category_id, __METHOD__);
+            return false;
+        }
+
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, 'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification/');
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['send_date' => $item->schedule_date]));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        $response = curl_exec($ch);
+        $curlError = curl_error($ch);
+        curl_close($ch);
+
+        if ($response === false || $curlError) {
+            Yii::error('AlertsSchedule #' . $item->id . ' curl error: ' . $curlError, __METHOD__);
+            return false;
+        }
+
+        $decoded = json_decode($response, true);
+        if (is_array($decoded) && isset($decoded['status']) && (string)$decoded['status'] === '200') {
+            return true;
+        }
+
+        Yii::error('AlertsSchedule #' . $item->id . ' unexpected response: ' . $response, __METHOD__);
+        return false;
+    }
 }

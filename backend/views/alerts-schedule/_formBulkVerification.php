@@ -15,20 +15,15 @@ use yii\widgets\ActiveForm;
 
     <div class="row" style="margin-bottom: 8px">
         <div class="col-sm-6">
-            <?php
-            echo '<label class="control-label">Select Schedule Time</label>';
-            echo DateTimePicker::widget([
-                'model' => $model,
-                'attribute' => 'schedule_date',
+            <?= $form->field($model, 'schedule_date', [
+                'labelOptions' => ['label' => 'Select Schedule Time'],
+            ])->widget(DateTimePicker::className(), [
                 'options' => ['placeholder' => 'Select Date and Time ...'],
                 'pluginOptions' => [
                     'autoclose' => true,
                     'format' => 'yyyy-mm-dd hh:ii'
                 ]
-            ]);
-
-
-            ?>
+            ]) ?>
         </div>
     </div>
 

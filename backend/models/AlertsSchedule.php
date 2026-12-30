@@ -38,7 +38,8 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         return [
             [['subject', 'message'], 'string'],
             [['uid'], 'integer'],
-            [['created_at', 'updated_at','message_type','schedule_date'], 'safe'],
+            [['schedule_date'], 'required'],
+            [['created_at', 'updated_at','message_type'], 'safe'],
             //[['message_type'], 'string', 'max' => 200],
             [['msg_category_id'], 'string', 'max' => 200],
             [['status'], 'string', 'max' => 10],

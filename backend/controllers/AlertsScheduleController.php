@@ -74,7 +74,7 @@ class AlertsScheduleController extends Controller
             $model->msg_category_id = 3;
             $model->status = 'Pending';
 
-            if ($model->save(false)) {
+            if ($model->save()) {
                 Yii::$app->session->setFlash('success', Yii::t('yii', 'Alert scheduled successfully.'));
                 return $this->redirect(['index']);
             }

@@ -110,15 +110,18 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         }
 
         if ($result === null) {
+            self::logApiSubmission($scheduleDate, 'Rejected', implode(' | ', $errors));
             return ['accepted' => false, 'error' => implode(' | ', $errors)];
         }
 
         $decoded = json_decode(trim($result), true);
         if (is_array($decoded) && isset($decoded['status']) && (string)$decoded['status'] === '200') {
+            self::logApiSubmission($scheduleDate, 'Accepted', $decoded);
             return ['accepted' => true, 'error' => null, 'response' => $decoded];
         }
 
         $decodedError = is_array($decoded) ? json_encode($decoded) : trim($result);
+        self::logApiSubmission($scheduleDate, 'Rejected', $decodedError);
         return [
             'accepted' => false,
             'error' => $decodedError !== '' ? $decodedError : 'Unexpected API response',
@@ -308,5 +311,18 @@ class AlertsSchedule extends \yii\db\ActiveRecord
             @mkdir($runtime, 0775, true);
         }
         @file_put_contents($runtime . '/alerts-schedule.log', $line, FILE_APPEND);
+    }
+
+    protected static function logApiSubmission($scheduleDate, $outcome, $response)
+    {
+        $details = is_array($response) ? json_encode($response) : (string)$response;
+        $line = date('Y-m-d H:i:s') . ' Bulk SMS API '
+            . $outcome . ' for ' . $scheduleDate . ': ' . $details . PHP_EOL;
+        Yii::info($line, __METHOD__);
+        $runtime = Yii::getAlias('@runtime');
+        if (!is_dir($runtime)) {
+            @mkdir($runtime, 0775, true);
+        }
+        @file_put_contents($runtime . '/bulk-sms-api.log', $line, FILE_APPEND);
     }
 }

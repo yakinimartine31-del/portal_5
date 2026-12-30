@@ -9,11 +9,36 @@ use kartik\grid\GridView;
 /* @var $this yii\web\View */
 /* @var $searchModel backend\models\ComplaintsSearch */
 /* @var $dataProvider yii\data\ActiveDataProvider */
+/* @var $scheduledBulkSms backend\models\AlertsSchedule[] */
 
 $this->title = '';
 $this->params['breadcrumbs'][] = Yii::t('yii', 'Publications');
 ?>
 <div class="clerk-deni-index" style="padding-top: 10px">
+
+    <?php if (!empty($scheduledBulkSms)): ?>
+        <div class="panel panel-info">
+            <div class="panel-heading"><i class="fa fa-clock-o"></i> Bulk SMS API Schedule</div>
+            <table class="table table-striped" style="margin-bottom: 0">
+                <thead>
+                    <tr>
+                        <th>Scheduled Time</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($scheduledBulkSms as $schedule): ?>
+                        <tr>
+                            <td><?= Html::encode($schedule->schedule_date) ?></td>
+                            <td><?= Html::encode($schedule->status) ?></td>
+                            <td><?= Html::encode($schedule->created_at) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
 
     <?php $this->render('_search', ['model' => $searchModel]); ?>
     <?php

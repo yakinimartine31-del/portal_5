@@ -6,6 +6,8 @@ services:
     image: yiisoftware/yii2-php:8.2-apache
     working_dir: /app
     command: php -S 0.0.0.0:80 /app/router.php
+    environment:
+      PHP_CLI_SERVER_WORKERS: 4
     restart: unless-stopped
     ports:
       - 20080:80

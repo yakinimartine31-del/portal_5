@@ -267,49 +267,31 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         return $body;
     }
 
-    public static function httpGet($url, &$error)
+    public static function httpGet($url, &$error, $timeout = 10)
     {
-        $result = null;
-        $errors = [];
-
         if (function_exists('curl_init')) {
-            $result = self::getWithCurl($url, $error);
-            if ($result === null) {
-                $errors[] = 'curl: ' . $error;
-            }
-        } else {
-            $errors[] = 'curl: extension not available';
+            return self::getWithCurl($url, $error, $timeout);
         }
 
-        if ($result === null && ini_get('allow_url_fopen')) {
-            $result = self::getWithFopen($url, $error);
-            if ($result === null) {
-                $errors[] = 'fopen: ' . $error;
-            }
-        } elseif ($result === null) {
-            $errors[] = 'fopen: allow_url_fopen disabled';
+        if (ini_get('allow_url_fopen')) {
+            return self::getWithFopen($url, $error, $timeout);
         }
 
-        if ($result === null && function_exists('stream_socket_client')) {
-            $result = self::getWithSocket($url, $error);
-            if ($result === null) {
-                $errors[] = 'socket: ' . $error;
-            }
+        if (function_exists('stream_socket_client')) {
+            return self::getWithSocket($url, $error, $timeout);
         }
 
-        if ($result === null) {
-            $error = implode(' | ', $errors);
-        }
-
-        return $result;
+        $error = 'No HTTP transport available';
+        return null;
     }
 
-    protected static function getWithCurl($url, &$error)
+    protected static function getWithCurl($url, &$error, $timeout)
     {
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, $timeout);
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
         $response = curl_exec($ch);
@@ -319,10 +301,10 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         return $response === false || $error ? null : $response;
     }
 
-    protected static function getWithFopen($url, &$error)
+    protected static function getWithFopen($url, &$error, $timeout)
     {
         $context = stream_context_create([
-            'http' => ['method' => 'GET', 'timeout' => 30, 'ignore_errors' => true],
+            'http' => ['method' => 'GET', 'timeout' => $timeout, 'ignore_errors' => true],
             'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
         ]);
         $response = @file_get_contents($url, false, $context);

@@ -60,62 +60,23 @@ class AlertsScheduleController extends Controller
     {
         $model = new AlertsSchedule();
 
-        if ($model->load(Yii::$app->request->post()) ) {
+        if ($model->load(Yii::$app->request->post())) {
+            $model->created_at = date('Y-m-d H:i:s');
+            $model->uid = Yii::$app->user->identity->id;
+            $model->msg_category_id = 3;
+            $model->status = 'Pending';
 
-            $model->created_at=date('Y-m-d H:i:s');
-            $model->uid=Yii::$app->user->identity->id;
-            $model->msg_category_id=3;
-            $model->status="Pending";
-
-            $send_date=$model->schedule_date;
-
-            $url = 'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification/';
-            $data_json = json_encode(["send_date" => "$send_date"]);
-
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $url);
-            curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
-            curl_setopt($ch, CURLOPT_POST, 1);
-            curl_setopt($ch, CURLOPT_POSTFIELDS, $data_json);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            $response = curl_exec($ch);
-            $response = json_decode($response, true);
-
-            if ($response === null) {
-                Yii::$app->session->setFlash('fail', Yii::t('yii', 'Invalid response from API'));
-                return $this->render('create-bulk-verification', [
-                    'model' => $model,
-                ]);
-            }
-
-            $responseStatus=$response['status'];
-            $responseMessage=$response['message'];
-
-            if($responseStatus =='200'){
-
-                $model->save(false);
-
-                Yii::$app->session->setFlash('success', Yii::t('yii', $responseMessage));
+            if ($model->save(false)) {
+                Yii::$app->session->setFlash('success', Yii::t('yii', 'Alert scheduled successfully.'));
                 return $this->redirect(['index']);
             }
-            else{
 
-                Yii::$app->session->setFlash('fail', Yii::t('yii', $response));
-
-                return $this->render('create-bulk-verification', [
-                    'model' => $model,
-                ]);
-            }
-
+            Yii::$app->session->setFlash('fail', Yii::t('yii', 'Failed to schedule alert.'));
         }
 
         return $this->render('create-bulk-verification', [
             'model' => $model,
         ]);
-
-
-
-
     }
 
     /**

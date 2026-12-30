@@ -59,6 +59,32 @@ class BulkVerificationSender
             return ['sent' => 0, 'skipped' => 0, 'message' => 'No verification batch found'];
         }
 
+        $recipientCount = (int)$db->createCommand()
+            ->setSql(
+                'SELECT COUNT(*) FROM sys_pensioners_verifications_logs '
+                . 'WHERE batch_code = :batch '
+                . 'AND pensioner_phone_no IS NOT NULL AND pensioner_phone_no != ""'
+            )
+            ->bindValue(':batch', $batchCode)
+            ->queryScalar();
+
+        if ($recipientCount === 0) {
+            $db->createCommand()->update(
+                'alerts_schedule',
+                ['status' => 'Failed', 'updated_at' => date('Y-m-d H:i:s')],
+                ['id' => $schedule['id']]
+            )->execute();
+            self::log('FAILED #' . $schedule['id'] . ': no recipients with phone numbers in batch ' . $batchCode);
+
+            return [
+                'sent' => 0,
+                'skipped' => 0,
+                'remaining' => 0,
+                'schedule_id' => $schedule['id'],
+                'message' => 'No recipients with phone numbers',
+            ];
+        }
+
         $recipients = $db->createCommand()
             ->setSql(
                 'SELECT v.id, v.pension_number, v.full_names, v.verification_code, v.pensioner_phone_no '
@@ -186,7 +212,13 @@ class BulkVerificationSender
 
         $decoded = json_decode(trim($response), true);
         if (is_array($decoded) && isset($decoded['results'][0]['status'])) {
-            return (string)$decoded['results'][0]['status'];
+            $status = (string)$decoded['results'][0]['status'];
+            if ($status === '0') {
+                return $status;
+            }
+
+            $error = 'Gateway rejected SMS with status ' . $status;
+            return null;
         }
 
         $error = 'Unexpected gateway response: ' . trim($response);

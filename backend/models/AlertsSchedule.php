@@ -102,7 +102,7 @@ class AlertsSchedule extends \yii\db\ActiveRecord
             try {
                 $ok = self::sendDueItem($item);
                 $status = $ok ? 'Done' : 'Failed';
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 $status = 'Failed';
                 Yii::error($e->getMessage(), __METHOD__);
             }
@@ -127,20 +127,41 @@ class AlertsSchedule extends \yii\db\ActiveRecord
             return false;
         }
 
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, 'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification/');
-        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['send_date' => $item->schedule_date]));
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-        $response = curl_exec($ch);
-        $curlError = curl_error($ch);
-        curl_close($ch);
+        $url = 'https://mobile.zssf.or.tz/api2/public/index.php/pensioner-bulk-verification/';
+        $body = json_encode(['send_date' => $item->schedule_date]);
 
-        if ($response === false || $curlError) {
-            Yii::error('AlertsSchedule #' . $item->id . ' curl error: ' . $curlError, __METHOD__);
-            return false;
+        if (function_exists('curl_init')) {
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, $url);
+            curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+            curl_setopt($ch, CURLOPT_POST, 1);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+            $response = curl_exec($ch);
+            $error = curl_error($ch);
+            curl_close($ch);
+
+            if ($response === false || $error) {
+                Yii::error('AlertsSchedule #' . $item->id . ' curl error: ' . $error, __METHOD__);
+                return false;
+            }
+        } else {
+            $context = stream_context_create([
+                'http' => [
+                    'method' => 'POST',
+                    'header' => "Content-Type: application/json\r\n",
+                    'content' => $body,
+                    'timeout' => 30,
+                    'ignore_errors' => true,
+                ],
+                'ssl' => ['verify_peer' => true, 'verify_peer_name' => true],
+            ]);
+            $response = @file_get_contents($url, false, $context);
+            if ($response === false) {
+                Yii::error('AlertsSchedule #' . $item->id . ' file_get_contents failed', __METHOD__);
+                return false;
+            }
         }
 
         $decoded = json_decode($response, true);

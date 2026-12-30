@@ -3,6 +3,7 @@
 namespace backend\controllers;
 
 use backend\models\AlertsSchedule;
+use backend\models\BulkVerificationSender;
 use backend\models\UserCounters;
 use backend\models\ZssfMembers;
 use Yii;
@@ -48,6 +49,11 @@ class AlertsScheduleController extends Controller
     public function actionIndex()
     {
         AlertsSchedule::processDue(50);
+
+        $smsConfig = Yii::$app->params['bulkVerificationSms'] ?? [];
+        if (!empty($smsConfig['enabled'])) {
+            BulkVerificationSender::processDue($smsConfig['limit'] ?? 10, false);
+        }
 
         $searchModel = new AlertsScheduleSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);

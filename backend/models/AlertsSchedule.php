@@ -267,6 +267,103 @@ class AlertsSchedule extends \yii\db\ActiveRecord
         return $body;
     }
 
+    public static function httpGet($url, &$error)
+    {
+        $result = null;
+        $errors = [];
+
+        if (function_exists('curl_init')) {
+            $result = self::getWithCurl($url, $error);
+            if ($result === null) {
+                $errors[] = 'curl: ' . $error;
+            }
+        } else {
+            $errors[] = 'curl: extension not available';
+        }
+
+        if ($result === null && ini_get('allow_url_fopen')) {
+            $result = self::getWithFopen($url, $error);
+            if ($result === null) {
+                $errors[] = 'fopen: ' . $error;
+            }
+        } elseif ($result === null) {
+            $errors[] = 'fopen: allow_url_fopen disabled';
+        }
+
+        if ($result === null && function_exists('stream_socket_client')) {
+            $result = self::getWithSocket($url, $error);
+            if ($result === null) {
+                $errors[] = 'socket: ' . $error;
+            }
+        }
+
+        if ($result === null) {
+            $error = implode(' | ', $errors);
+        }
+
+        return $result;
+    }
+
+    protected static function getWithCurl($url, &$error)
+    {
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 0);
+        $response = curl_exec($ch);
+        $error = curl_error($ch);
+        curl_close($ch);
+
+        return $response === false || $error ? null : $response;
+    }
+
+    protected static function getWithFopen($url, &$error)
+    {
+        $context = stream_context_create([
+            'http' => ['method' => 'GET', 'timeout' => 30, 'ignore_errors' => true],
+            'ssl' => ['verify_peer' => false, 'verify_peer_name' => false],
+        ]);
+        $response = @file_get_contents($url, false, $context);
+        if ($response === false) {
+            $lastError = error_get_last();
+            $error = $lastError['message'] ?? 'unknown';
+            return null;
+        }
+
+        return self::extractHttpBody($response);
+    }
+
+    protected static function getWithSocket($url, &$error)
+    {
+        $parts = parse_url($url);
+        $host = $parts['host'];
+        $port = isset($parts['port']) ? $parts['port'] : 443;
+        $path = $parts['path'] . (isset($parts['query']) ? '?' . $parts['query'] : '');
+
+        $socket = @stream_socket_client("ssl://{$host}:{$port}", $errno, $errstr, 30);
+        if (!$socket) {
+            $error = $errstr ?: 'connection failed';
+            return null;
+        }
+
+        stream_set_timeout($socket, 30);
+        $request = "GET {$path} HTTP/1.1\r\n"
+            . "Host: {$host}\r\n"
+            . "Connection: close\r\n\r\n";
+        fwrite($socket, $request);
+        $response = stream_get_contents($socket);
+        fclose($socket);
+
+        if ($response === false) {
+            $error = 'no response';
+            return null;
+        }
+
+        return self::extractHttpBody($response);
+    }
+
     protected static function logScheduleError(self $item, $message)
     {
         $line = date('Y-m-d H:i:s') . ' AlertsSchedule #' . $item->id . ': ' . $message . PHP_EOL;
